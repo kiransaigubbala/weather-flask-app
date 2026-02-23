@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            min-height: 100vh;
+        }
+        .card {
+            border-radius: 15px;
+        }
+        .forecast-card {
+            background: white;
+            border-radius: 10px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container text-center mt-5">
+    <h1 class="text-white mb-4">🌦 Weather Dashboard</h1>
+
+    <form method="POST" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="city" class="form-control" placeholder="Enter city name" required>
+            <button class="btn btn-dark">Search</button>
+        </div>
+    </form>
+
+    {% if weather %}
+        {% if weather.error %}
+            <div class="alert alert-danger">
+                {{ weather.error }}
+            </div>
+        {% else %}
+            <div class="card p-4 shadow-lg mb-4">
+                <h2>{{ weather.city }}</h2>
+                <img src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png">
+                <h3>{{ weather.temperature }} °C</h3>
+                <p class="text-capitalize">{{ weather.description }}</p>
+                <p>💧 Humidity: {{ weather.humidity }}%</p>
+                <p>🌬 Wind Speed: {{ weather.wind }} m/s</p>
+            </div>
+
+            <h3 class="text-white">5-Day Forecast</h3>
+            <div class="row justify-content-center mt-3">
+                {% for day in weather.forecast %}
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="forecast-card shadow">
+                            <p><strong>{{ day.date }}</strong></p>
+                            <img src="https://openweathermap.org/img/wn/{{ day.icon }}.png">
+                            <p>{{ day.temp }} °C</p>
+                            <small class="text-capitalize">{{ day.desc }}</small>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+        {% endif %}
+    {% endif %}
+</div>
+
+</body>
+</html>
